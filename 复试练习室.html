@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复试练习室 · 人工智能</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#202f32;font:16px/1.8 "Microsoft YaHei",system-ui,sans-serif}main{width:min(960px,92%);margin:30px auto 60px}header,.bar,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #bcc7c2;padding-bottom:18px;margin-bottom:26px}h1,h2,h3,p{margin:0 0 14px}h1{font:700 clamp(26px,5vw,42px)/1.4 "SimSun",serif;letter-spacing:1px;margin:4px 0}h2{font-size:23px}h3{font-size:17px;margin-top:16px}small,.muted,footer{font-size:14px;color:#516765}small{letter-spacing:1px}.tag{color:#116358;font-weight:700}section{background:#fff;padding:clamp(18px,4vw,38px);border-radius:16px;border:1px solid #d4dcd6;margin-bottom:16px}button,select{background:white;color:#14564e;border:1px solid #9dafac;border-radius:8px;padding:10px 16px;cursor:pointer;font:inherit;line-height:1.4}button:hover{background:#e5f1ed}button.primary{background:#125e53;color:white;border-color:#125e53}button.primary:hover{background:#08473e}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;gap:8px}nav div{padding:10px;border-top:4px solid #d6d9d4;color:#54635e;font-size:14px}nav .current{border-color:#087b68;font-weight:bold;color:#06594e}nav .done{border-color:#77a59a}#clock{font:bold 36px/1.3 Consolas,monospace;font-variant-numeric:tabular-nums}#clock.late{color:#a74118}.bar{margin-bottom:20px}article{white-space:pre-line;font-size:18px;line-height:1.9}article.en{font:21px/1.7 Georgia,serif}aside{background:#edf5f1;padding:16px 22px;border-left:4px solid #63998a;margin:18px 0;white-space:pre-line}textarea{font:inherit;padding:12px;border:1px solid #aebdb7;border-radius:8px;width:100%;min-height:100px;resize:vertical}details{margin:12px 0}summary{cursor:pointer;color:#14564e;font-weight:bold}.row{justify-content:flex-start;margin-top:18px}a{color:#116358}label{display:block;margin:15px 0 6px;font-size:15px}.check{display:flex;align-items:flex-start;gap:8px}input{accent-color:#116358;min-height:20px;min-width:18px}#grade{font-weight:bold;color:#125e53}.result{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:8px}button:focus-visible,summary:focus-visible{outline:3px solid #ca7629} [hidden]{display:none!important}@media(max-width:560px){nav div{padding:6px 0;font-size:13px}article{font-size:16px}button,select{font-size:15px;padding:10px}.bar{gap:6px}}
+</style></head>
+<body><main><header><div><small class="tag">清华深研院　/　电子信息 · 人工智能</small><h1>复试练习室</h1></div><small>自主训练　·　非官方模拟题</small></header>
+<section id="home"><h2>一张白纸，一次完整的现场表达</h2>
+<p>先把思路说出来，边推导边解释。每一段答完再揭开追问，最后统一对照解析。备好纸笔，可以用手机自行录音。</p>
+<nav><div>01　抽题讲解<br>8 分钟</div><div>02　个人自述<br>3 分钟</div><div>03　综合追问<br>9 分钟</div><div>04　文献英语<br>5 分钟</div></nav>
+<p class="muted">参考 2026 年统考复试的总时长和自述时长，其余分段为练习安排。共 7 套，E–G 卷分别练论文、图像和数模答辩。单练也可进入复盘。</p>
+<div class="row"><select id="which" aria-label="选择套题"><option value="-1">随机抽一套</option><option value="0">A 卷</option><option value="1">B 卷</option><option value="2">C 卷</option><option value="3">D 卷</option><option value="4">E 卷 · ADMA 答辩</option><option value="5">F 卷 · 图像增强</option><option value="6">G 卷 · 数模</option></select>
+<select id="mode" aria-label="选择训练内容"><option value="-1">整场模拟 · 25 分钟</option><option value="0">只练抽题</option><option value="1">只练自述</option><option value="2">只练追问</option><option value="3">只练英语</option></select><button class="primary" id="start">抽题并计时 →</button></div></section>
+<div id="live" hidden><nav id="steps"></nav><section><div class="bar"><small id="part" class="tag"></small><div id="clock" role="timer"></div><button id="pause">暂停</button></div>
+<h2 id="title"></h2><article id="question"></article><div id="follow"></div>
+<label for="notes">记下关键步骤或原话，保留卡住的地方（选填）</label><textarea id="notes" placeholder="可直接口答，稍后把录音转写或板书发给教练。"></textarea>
+<div class="bar" style="margin:18px 0 0"><button id="quit">退出练习</button><button class="primary" id="next"></button></div></section></div>
+<div id="review" hidden><section><small class="tag" id="report"></small><h2>先回忆，再核对</h2><p>按刚才独立说出的内容勾选。每项 1 分，只用于追踪进步。没来得及说、看完才懂的都先留空。</p><div id="summary"></div><div id="grade"></div>
+<label for="fix">复盘时补写最想纠正的一句原话，以及下一次如何验证</label><textarea id="fix"></textarea><div class="row"><button class="primary" id="save">下载本轮记录</button><button id="again">返回抽题</button></div></section></div>
+<footer>本页离线运行，不录音、不上传。刷新或退出会清空本轮，结束后可下载文本。倒计时到零会显示超时，继续答完即可。</footer></main>
+<script>
+const sets=[
+{
+  "title": "线性回归遇到共线特征",
+  "q": "训练样本只有两条，设计矩阵 X 的两行为 (1, 1)、(2, 2)，目标 y = (1, 2)ᵀ。不加截距。\n① 先判断最小二乘解是否唯一，再求出全部最优参数。\n② 将目标改为 ‖Xw − y‖² + 2‖w‖²。请在纸上推出最优解并解释变化。",
+  "f": [
+    "如果新样本为 (1, −1)，原先的所有最优模型会给出同一预测吗？",
+    "把正则化系数从 2 逐渐降到 0，解趋向哪里？恰好等于 0 呢？"
+  ],
+  "a": "令 s = w₁ + w₂。两列相同，只能确定 s。误差平方和为 5(s − 1)²，故所有 (t, 1 − t) 都最优。\n加惩罚后两个一阶条件分别是 10(s − 1) + 4wᵢ = 0，相减知 w₁ = w₂ = t。代回得 24t = 10，所以均为 5/12。Hessian 为 2XᵀX + 4I，正定，解唯一。\n新样本预测为 2t − 1，可取任意实数。若惩罚系数为 λ > 0，两个分量均为 5/(10 + λ)。极限是 (1/2, 1/2)，即最小范数解。λ = 0 时仍有无穷多解。",
+  "c": [
+    "解释了秩和非唯一性，写出了全部解",
+    "准确求出 5/12，并论证唯一性",
+    "用新样本和极限区分预测、参数与解集"
+  ],
+  "r": [
+    "请画出 TLCE 从采样到输出的流程。哪个环节是你亲自负责的？",
+    "如果把你的模块换成更简单的基线，哪些变量必须保持一致？",
+    "如果实验只跑了一次，你愿意把简历里的结论说到什么程度？"
+  ],
+  "e": "We study whether adding more features improves prediction when several measurements are nearly identical. Although all models fit the training data equally well, their predictions differ on a held-out group. Penalizing large coefficients reduces this variation, but the improvement becomes smaller as more independent measurements become available. These results suggest that the value of regularization may depend on how the data are collected.",
+  "ef": [
+    "What varied across the models, and what stayed the same?",
+    "Would the evidence justify using the same penalty for every dataset? Why?"
+  ],
+  "ea": "我们研究在多项测量几乎相同的情况下，增加特征能否改善预测。尽管所有模型对训练数据的拟合效果相当，它们在留出组上的预测却有差异。惩罚较大的系数可以减小这种差异，但随着可获得的独立测量增多，改善幅度会缩小。结果提示，正则化的价值可能取决于数据采集方式。\nTraining fit was similar, but predictions on the held-out group differed. The benefit varied with the measurements, so I would tune the penalty on validation data for each task.",
+  "paper": [
+    "Deep Residual Learning for Image Recognition",
+    "1512.03385",
+    "作者怎样定义残差？与直接拟合目标映射有何区别？"
+  ]
+},
+{
+  "title": "分类器的阳性结果可信吗",
+  "q": "某产线有 1% 的零件存在缺陷。模型对有缺陷零件的检出率为 90%，对正常零件的误报率为 5%。\n① 抽取 10,000 件，按期望数画混淆矩阵。被标记为缺陷的零件中，真正有缺陷的比例是多少？\n② 如果新产线的缺陷率变为 10%，两项条件概率保持不变，重新计算该比例。",
+  "f": [
+    "如果只看准确率，一个从不报缺陷的模型在原产线会怎样？",
+    "误报一次损失 1 元，漏报一次损失 20 元。原产线上这个模型优于从不报警吗？"
+  ],
+  "a": "原产线有 100 件缺陷品，检出 90、漏 10。正常品 9,900 件，误报 495、正确放行 9,405。精确率为 90/(90+495) ≈ 15.38%，与召回率 90% 的分母不同。\n新产线有 900 件真阳性，450 件假阳性，精确率 66.67%。条件概率相同，先验变了。\n总报正常时准确率 99%，当前模型准确率 94.95%。按给定成本，每万件当前模型损失 495 + 200 = 695 元，总报正常损失 2,000 元。比较说明准确率和业务目标可能冲突。",
+  "c": [
+    "混淆矩阵四格准确，区分精确率与召回率",
+    "算出两个比例并解释先验变化",
+    "比较了准确率和实际成本，单位正确"
+  ],
+  "r": [
+    "在你保存的一份分类日志中，准确率 93.33%，正类召回率 1，负类召回率 0。这是什么现象？",
+    "为什么平衡准确率只有 50%，AUC 仍可能高于 0.7？",
+    "数模项目里，你会如何选择分类阈值并独立评估？说明你的实际分工。"
+  ],
+  "e": "A model trained on images from one factory was evaluated at three additional sites. Its average accuracy remained high, even though it failed to identify nearly half of the defective parts at the smallest site. When we adjusted the decision threshold using a separate validation set, recall improved at the cost of more false alarms. The effect was most pronounced where defects were rare.",
+  "ef": [
+    "Why might average accuracy hide a serious failure?",
+    "How would you choose a threshold for a new site?"
+  ],
+  "ea": "在一家工厂的图像上训练后，模型又在另外三个厂区接受评估。尽管它在最小的厂区漏检了接近一半的缺陷件，平均准确率仍然很高。我们用独立验证集调整决策阈值后，召回率有所提高，代价是误报增多。缺陷罕见的地方这一效应最明显。\nA large number of normal parts can mask missed defects. I would estimate the cost of each error on local validation data and evaluate the chosen threshold on a separate test set.",
+  "paper": [
+    "Learning Transferable Visual Models From Natural Language Supervision",
+    "2103.00020",
+    "模型从何处获得监督信号？如何实现零样本分类？"
+  ]
+},
+{
+  "title": "一步梯度下降能说明什么",
+  "q": "用一个无偏置的二分类模型，p = σ(wx)，其中 σ(z) = 1/(1+e⁻ᶻ)。有一个样本 x = 2，y = 1，初始 w = 0。\n① 写出二元交叉熵并用链式法则求它对 w 的导数。\n② 学习率为 0.5，走一步后求出 w 和 p。该样本的损失如何变化？",
+  "f": [
+    "如果数据只有这一个样本，无正则化的损失能否在有限的 w 达到最小值？",
+    "加入 λw²，λ > 0，第一步更新会改变吗？最终最优解呢？"
+  ],
+  "a": "L = −y ln p − (1−y) ln(1−p)。对 p 求导得 (p−y)/[p(1−p)]，再乘 p(1−p) 和 x，得到 (p−y)x。\n初始 p = 0.5，梯度为 −1，更新后 w = 0.5，p = σ(1) ≈ 0.731。损失由 ln 2 ≈ 0.693 降至 ln(1+e⁻¹) ≈ 0.313。\n对任意有限 w，p < 1，损失严格为正。w 趋于正无穷时损失趋于 0，无法在有限值取到。正则项梯度 2λw 在初始点为 0，第一步相同。加惩罚后函数严格凸且两端趋于正无穷，有唯一有限最优解。",
+  "c": [
+    "推导链式法则并得到正确符号",
+    "算出更新、概率及损失变化",
+    "区分有限最小值与下确界，解释正则项的影响"
+  ],
+  "r": [
+    "你的成绩单有些课程不理想。选其中一门，说明具体原因、已经采取的行动和能验证的变化。",
+    "如果把论文拿掉，你用什么证明自己的数学或编程基础？请现场推一个例子。",
+    "国家队训练期间你如何安排学业？讲一次发生冲突时的真实选择，以及你之后调整了什么。"
+  ],
+  "e": "We compare two training objectives under a fixed computational budget. The first objective leads to faster convergence on the training set, whereas the second yields more reliable confidence estimates on unseen examples. This difference persists after we match the models for classification accuracy. Our findings caution against treating a reduction in training loss as sufficient evidence of better calibration.",
+  "ef": [
+    "What was controlled in this comparison?",
+    "Can two classifiers have identical accuracy but different calibration?"
+  ],
+  "ea": "我们在固定计算预算下比较两种训练目标。第一个目标使训练集上的收敛更快，第二个则使模型在未见样本上的置信度估计更可靠。即使将模型的分类准确率匹配到相同水平，这一差异仍然存在。研究提示，仅凭训练损失降低就断言校准改善，证据并不充分。\nThe budget was fixed, and the authors also matched accuracy. Two models can make the same decisions with different confidence scores. If both are correct 80% of the time, constant confidence of 80% is better calibrated than 99%.",
+  "paper": [
+    "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "1810.04805",
+    "作者怎样利用双向上下文？预训练与微调阶段分别做什么？"
+  ]
+},
+{
+  "title": "手算注意力，再谈缩放",
+  "q": "单头缩放点积注意力中，q = (1, 1)，k₁ = (1, 0)，k₂ = (0, 1)，v₁ = (2, 0)，v₂ = (0, 4)。忽略偏置。\n① 写出权重公式，求注意力输出。若只允许访问第一个位置，如何在 softmax 前实现？\n② 把 q 换成 (√2, 0)，不加掩码，再算权重和输出。",
+  "f": [
+    "假设 q 和 k 的所有分量相互独立，均值为 0、方差为 1。推导 d 维点积的方差，并解释缩放。",
+    "如果所有键向量都相同，仅改变查询能否选中某个独特的值向量？假设无掩码。"
+  ],
+  "a": "权重是 softmax(qKᵀ/√d)，输出是各 v 的加权和。第一问两个分数相同，各占一半，输出 (1, 2)。将第二个分数设为负无穷，权重变成 (1, 0)，输出 (2, 0)。\n第二问缩放后的分数为 (1, 0)，权重为 (e/(e+1), 1/(e+1))，输出约为 (1.462, 1.076)。\n每个乘积 qᵢkᵢ 均值为 0、方差为 1，独立求和得 d。除以 √d 后方差为 1，减轻大维度下 softmax 过度集中的风险。若键相同，分数始终相等，无掩码时只能平均。",
+  "c": [
+    "权重公式、掩码位置和第一问正确",
+    "第二问缩放、归一化和向量加权正确",
+    "给出方差推导的条件，并解释键相同的情形"
+  ],
+  "r": [
+    "为什么 TLCE 用 LSTM 聚合，而没有直接用自注意力？请结合图 2 说明证据的限度。",
+    "请解释论文中 O(L·|V|·S) 忽略了哪些成本。多层邻居不复用会怎样？",
+    "结合你读过的工作，提出一个能在两周内验证的采样改进，并说明失败标准。"
+  ],
+  "e": "Restricting each token to a local window reduces the number of token pairs that must be compared. However, the savings do not always translate into lower latency, particularly for short sequences. We find that tasks requiring information from distant positions are more sensitive to window size than tasks that can be solved using nearby context alone.",
+  "ef": [
+    "Why might fewer comparisons fail to reduce latency?",
+    "How would you test whether long-range information is important?"
+  ],
+  "ea": "把每个词元能访问的范围限制在局部窗口内，可减少需要比较的词元对数量。但由此节省的计算量并不总能转化为更低的延迟，对短序列尤其如此。需要远距离位置信息的任务比只靠邻近上下文就能解决的任务对窗口大小更敏感。\nImplementation overhead may dominate on short inputs. I would vary the window size while holding the model and evaluation data fixed, then compare performance by dependency distance.",
+  "paper": [
+    "Attention Is All You Need",
+    "1706.03762",
+    "看第 3.2.1 节。作者为什么缩放点积？哪些前提支撑这一解释？"
+  ]
+},
+{
+  "title": "从时间戳手算 TKC",
+  "q": "你的 ADMA 论文讨论有时间顺序的游走。练习约定如下：游走有 j 条边，时间严格递增，在时刻 t 的贡献为 βʲ exp[−c(t−t₁)]，t₁ 为首条边时刻。只算非空、以目标节点为终点的游走，包含查询时刻到达的边。\n有 A→B 在 1 时刻，B→C 在 2 时刻，A→C 在 3 时刻。令 β = 1/2，c = ln 2。\n请边写边讲，求时刻 3 的 C 的 TKC。再把 B→C 的发生时刻改为 1，重算一次。",
+  "f": [
+    "为什么两条同一时刻的边不能直接在一轮更新里串起来？请给一个实现办法。",
+    "有了指数衰减，精确解必须枚举所有游走吗？请解释怎样随事件更新。"
+  ],
+  "a": "原图以 C 为终点的三条游走分别为 B→C，贡献 1/4。A→C，贡献 1/2。A→B→C，贡献 (1/2)² × (1/2)² = 1/16。合计 13/16。\n改时刻后两跳不合法，B→C 贡献 1/8，合计 5/8。\n每个时间戳先按 exp(−cΔt) 衰减旧状态，从更新前快照读取源分数。对每条 u→v 给目标累计 β(1+rᵤ⁻)，同刻统一写入。常数 1 对应单边。可用按需衰减避免扫描全部节点。本题约定要与训练标签实现分开核对。",
+  "c": [
+    "列全三条游走并得到 13/16",
+    "排除同刻两跳，得到 5/8",
+    "说清递推、同时间戳批处理和精确基线"
+  ],
+  "r": [
+    "请用 90 秒讲清 TLCE。研究目标、你的个人贡献、证据和局限各是什么？",
+    "表 2 的 rating 行，MAE 从 0.6515 降至 0.4905，降幅多少？和正文对得上吗？",
+    "如果已有增量精确算法，图 3 的速度结果能说明什么？你会补什么对照？"
+  ],
+  "e": "Temporal Katz Centrality (TKC) measures node importance by aggregating time-decayed contributions from all temporal walks, emphasizing recent interactions. This enables TKC to capture the evolving influence of vertices in dynamic networks, making it a valuable tool for ranking and identifying key entities.",
+  "ef": [
+    "What exactly makes a walk time-respecting? Give a counterexample.",
+    "If your goal is to identify the top ten nodes, why might a low mean absolute error be insufficient?"
+  ],
+  "ea": "时序 Katz 中心性把所有时序游走的贡献按时间衰减后汇总，以衡量节点的重要性，并赋予近期交互更高的权重。这使得该指标能够反映动态网络中节点影响力的变化，有助于排序和识别关键实体。\nThe edges must be consecutive and their timestamps must strictly increase. Two edges observed at the same time cannot form a valid two-step walk under our definition. Low average error can hide mistakes near the top of the ranking. I would also measure top-ten overlap.",
+  "paper": [
+    "Temporal Katz Centrality Estimation with Temporal Graph Neural Networks",
+    "https://doi.org/10.1007/978-981-95-3462-3_18",
+    "请回到自己的论文，解释采样时有哪些信息可用，以及如何避免用到未来的度数。"
+  ]
+},
+{
+  "title": "CNN 的参数量与感受野",
+  "q": "256×256×3 图像依次通过三个 3×3 卷积层，输出通道是 64、64、3。每层步幅为 1、same 填充、含偏置，无池化和空洞卷积。\n① 写出每层输出形状和可训练参数总数。\n② 内部一个输出像素的理论感受野是多少？对估计全局色偏有何限制？",
+  "f": [
+    "在第二层后增加一层 3×3、64 输入和输出通道的卷积，参数和感受野如何变化？",
+    "训练目标来自规则增强算法，验证损失低是否意味着恢复了真实颜色？"
+  ],
+  "a": "空间尺寸均为 256×256，通道依次为 64、64、3。每层参数为 (9×输入通道+1)×输出通道，分别是 1,792、36,928、1,731，共 40,451。\n每层感受野增加 2，三层为 7×7。内部像素无法直接使用全图的颜色分布。再添一层，感受野为 9×9，共 77,379 个参数。\n低验证损失支持对规则的拟合。验证真实复原能力还需要独立干净参考或其他恰当的评价。",
+  "c": [
+    "输出形状和参数量正确",
+    "说明感受野大小和局限，算对新增层",
+    "区分拟合伪标签与真实复原"
+  ],
+  "r": [
+    "保存的 300 条图像分类结果全被标为色偏，能证明数据集中所有图片都有偏色吗？",
+    "中性灰图转为 8 位 Lab 后，a 和 b 均约为 128。代码直接检查均值绝对值是否大于 25，会怎样？",
+    "输入和处理后图像均为 uint8。计算 PSNR 时需要关注哪些问题？谁应作为参考图？"
+  ],
+  "e": "The network was trained to reproduce images generated by a fixed enhancement pipeline. Although its outputs closely resembled the training targets, observers preferred the unprocessed images in some low-light scenes. We therefore evaluated agreement with the pipeline separately from perceived image quality.",
+  "ef": [
+    "What did the model learn to imitate?",
+    "How could you design a fair human evaluation?"
+  ],
+  "ea": "训练目标是复现固定增强流程生成的图像。尽管输出与训练目标十分相似，观察者在部分低光场景下更喜欢未经处理的图像。因此我们将与原处理流程的一致性和主观感知质量分开评估。\nIt learned to imitate the enhancement pipeline. I would randomize the display order, hide method names, and use unseen images from multiple scenes.",
+  "paper": [
+    "Deep Residual Learning for Image Recognition",
+    "1512.03385",
+    "图像任务中直接预测目标与预测残差有何区别？"
+  ]
+},
+{
+  "title": "二分法和不动点迭代",
+  "q": "在 [0, 0.2] 上求解 exp(x) + 10x − 2 = 0。\n① 如何判断有且只有一个根？若要求二分后区间长度不超过 10⁻⁵，至少要把区间减半几次？\n② 用 xₖ₊₁ = (2−exp(xₖ))/10 迭代，证明从区间内任一点出发都能收敛。",
+  "f": [
+    "若要求减半后新区间的中点与真根误差不超过 10⁻⁵，按区间宽度保证需要几次减半？",
+    "换一个等价的不动点写法，能否让迭代在根附近发散？"
+  ],
+  "a": "f 连续，f(0) = −1，f(0.2) = exp(0.2) > 0。导数 exp(x)+10 恒正，根唯一。0.2/2ⁿ ≤ 10⁻⁵ 得 n 至少 15。\ng 把区间映到约 [0.07786, 0.1]，仍在原区间，且 |g′| ≤ exp(0.2)/10 < 1，满足压缩映射条件。\n中点误差最多是区间长度的一半，14 次足够。若改成 x = ln(2−10x)，在根处导数绝对值为 10/exp(x*) > 1，局部排斥。",
+  "c": [
+    "存在性和唯一性论证完整",
+    "区分区间长度和中点误差，得出 15 与 14",
+    "说明自映射及压缩性，并给出反例"
+  ],
+  "r": [
+    "美赛目录里有 20 年情景模拟。请说明你的分工，哪些输入是实测、哪些是设定？",
+    "模拟每步是一年，却对年份取模 12 来表示季节。这样有什么问题？",
+    "如果需要季节因素，怎样让月度增长与原来的年增长一致？"
+  ],
+  "e": "We tested whether the predicted trend was sensitive to the time step used in the simulation. After converting annual rates to monthly rates, we observed similar long-term averages but substantially larger fluctuations within each year. Agreement at an annual scale therefore does not guarantee agreement at a finer temporal resolution.",
+  "ef": [
+    "What changed when the time step changed?",
+    "Why is dividing an annual rate by twelve only an approximation under compounding?"
+  ],
+  "ea": "我们检验预测趋势对仿真时间步长是否敏感。将年增长率换算成月增长率后，长期平均值相似，但年内波动明显更大。因此年度尺度上的一致不能保证更细时间尺度上也一致。\nLong-term averages were similar, but within-year fluctuations increased. With compounding, each month builds on the previous one, so the monthly growth factor is the twelfth root of the annual factor.",
+  "paper": [
+    "Attention Is All You Need",
+    "1706.03762",
+    "任选一段解释序列模型比较计算代价的条件。"
+  ]
+}];
+const $=id=>document.getElementById(id), names=['抽题讲解','个人自述','综合追问','文献英语'],mins=[8,3,9,5];
+let num,seq,i,pack,rounds,t0,elapsed,running=false,prev=-1;
+function elem(parent,tag,msg,cls){const el=document.createElement(tag);el.textContent=msg;if(cls)el.className=cls;parent.append(el);return el}
+function show(id){for(const k of ['home','live','review'])$(k).hidden=k!==id;window.scrollTo(0,0)}
+function duration(){return elapsed+(running?Date.now()-t0:0)}
+function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function tick(){if(!running)return;let d=mins[seq[i]]*60-Math.floor(duration()/1000);$('clock').textContent=d>=0?fmt(d):'+'+fmt(-d);$('clock').className=d<0?'late':''}
+setInterval(tick,200);
+$('pause').onclick=()=>{if(running){elapsed=duration();running=false}else{t0=Date.now();running=true} $('pause').textContent=running?'暂停':'继续';tick()};
+$('start').onclick=()=>{
+num=+$('which').value;if(num<0){do{num=Math.floor(Math.random()*sets.length)}while(num===prev)}prev=num;
+const s=sets[num];
+pack=[
+[s.title,s.q,s.f,s.a,s.c],
+['请做三分钟个人自述','请介绍你的学习背景、最能证明你能力的一段经历，以及你希望在清华深研院继续研究的问题。没有科研经历可用课程设计或工程实践。',[],
+'0–25 秒，点明背景与想研究的问题。25–110 秒，讲清一个实际困难、你做的选择、比较对象和结果。110–150 秒，讲一次失败或局限，以及它引出的研究问题。150–180 秒，说明方向契合点和第一步验证方法。只陈述能核实的事实，准备被打断后的 30 秒版。',['在 3 分钟内说清主线','用一个可核实的事实说明个人贡献','提出具体的后续研究问题和验证办法']],
+['围绕你最熟悉的经历作答',s.r[0],s.r.slice(1),
+'先直接回答，再说证据。'+['列出历史入邻居采样、时间编码、LSTM、融合和回归头。','正负召回率分别为 1 和 0 表明此阈值下全判为正，平衡准确率为两者均值。AUC 关注跨阈值排序。','说明具体课程和补强证据，成绩变化与训练时间需符合真实时间线。','图 2 的 rating 为 0.5999 对 0.6141，TLCE 在该组略低。固定维度、复用状态和采样代价都影响复杂度。','rating 降幅约 24.71%，原稿区间需复核，速度仅对文中实现和计时范围成立。','先用灰图检验色偏误判，再以 128 为中心检查偏离。PSNR 先转浮点再相减。输入图像只能衡量改动程度。','年份对 12 取模制造了 12 年周期。改为 240 个月或去掉季节项，等月复合增长率为 (1+r)^(1/12)−1。'][num]+'用“我负责……”与“团队完成……”划清边界。比较实验要说清数据划分、基线、指标与控制变量。缺少记录时明确承认，并说出要补的实验及什么结果会推翻自己的观点。每次回答先控制在 60–90 秒，给老师留出追问空间。',['说明了本人负责的环节和可核实证据','针对追问给出具体比较或排查方法','主动说明一个局限和可检验的改进方案']],
+['朗读并口译成中文，再用英语回答追问',s.e,s.ef,s.ea,['译对研究对象、主要方法和结果','保留了转折、程度、条件与不确定性','用英语直接回答两问，并给出理由或例子']]];
+const m=+$('mode').value;seq=m<0?[0,1,2,3]:[m];i=0;rounds=[];enter()};
+function enter(){let k=seq[i],p=pack[k];show('live');$('steps').replaceChildren();seq.forEach((v,j)=>elem($('steps'),'div',names[v]+' · '+mins[v]+' 分',j===i?'current':j<i?'done':''));
+$('part').textContent='ABCDEFG'[num]+' 卷　/　'+names[k]+(k===3?(num===4?' · 本人论文摘要节选':' · 原创模拟摘要'):'');$('title').textContent=p[0];$('question').textContent=p[1];$('question').className=k===3?'en':'';
+$('follow').replaceChildren();let j=0;
+if(p[2].length){let b=elem($('follow'),'button','答完主问题，查看追问 1');b.style.marginTop='18px';b.onclick=()=>{let f=elem($('follow'),'aside',p[2][j++]);b.before(f);if(j===p[2].length)b.remove();else b.textContent='查看追问 '+(j+1)}}
+$('notes').value='';$('next').textContent=i===seq.length-1?'结束并复盘 →':'下一环节 →';$('pause').textContent='暂停';elapsed=0;t0=Date.now();running=true;tick()}
+$('quit').onclick=()=>{if(confirm('退出会清空本轮笔记，确认退出？')){running=false;show('home')}};
+$('next').onclick=()=>{rounds.push({k:seq[i],time:fmt(Math.floor(duration()/1000)),note:$('notes').value});running=false;if(++i===seq.length)review();else enter()};
+function marks(){let checks=[...document.querySelectorAll('#summary input')];$('grade').textContent='独立完成 '+checks.filter(x=>x.checked).length+' / '+checks.length+' 项'}
+function review(){show('review');$('report').textContent='ABCDEFG'[num]+' 卷　/　复盘';$('fix').value='';$('summary').replaceChildren();
+for(let r of rounds){let p=pack[r.k],box=elem($('summary'),'div','');elem(box,'h3',names[r.k]+'　'+r.time+' / '+fmt(mins[r.k]*60));if(r.note)elem(box,'p',r.note,'result');let d=elem(box,'details','');elem(d,'summary','查看原题和追问');elem(d,'aside',[p[1],...p[2]].join('\n'));elem(box,'aside',p[3]);for(let c of p[4]){let l=elem(box,'label','','check');let x=elem(l,'input','');x.type='checkbox';x.onchange=marks;elem(l,'span',c)}
+if(r.k===3){let a=sets[num].paper;elem(box,'h3','加练 · 真实论文原文');let link=elem(box,'a',a[0]+' ↗');link.href=num===4?a[1]:'https://arxiv.org/pdf/'+a[1];link.target='_blank';link.rel='noopener';elem(box,'p','另选原文摘要或相关段落，先口译再用英语回答。'+a[2]+(num===4?'':' 本卷英文短文为独立编写的练习材料。'),'muted')}}
+marks()}
+$('again').onclick=()=>show('home');
+$('save').onclick=()=>{let date=new Date().toLocaleString('zh-CN');let lines=[date,$('report').textContent,$('grade').textContent];for(let r of rounds){let p=pack[r.k];lines.push('',names[r.k]+' '+r.time,p[0],p[1],...p[2],'我的回答',r.note||'未记录')}lines.push('','完成情况',...[...document.querySelectorAll('.check')].map(l=>(l.firstChild.checked?'[✓] ':'[ ] ')+l.textContent),'复盘',$('fix').value);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download='复试记录-'+('ABCDEFG'[num])+'-'+Date.now()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+</script></body></html>
