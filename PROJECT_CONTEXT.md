@@ -5,5 +5,4 @@
 ［论文复核.py］
 
 ## 交接
-初次静态检查通过 1/1 个 Python 文件。尚未验证完整流程。改动前先核对依赖和本机输入路径。
-最近提交用 git log -3 --oneline 查看，未提交变更用 git diff --stat 查看。
+本地展示版为 output/复试简历.html，原可编辑草稿保留。Edge 验证 A4 打印为 1 页，390px 宽无横向溢出。预览保存在 output/resume-preview.png。用 git check-ignore -v output/复试简历.html 检查本地隔离。后续如需正式提交，先核对奖项证书与项目分工。
