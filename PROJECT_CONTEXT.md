@@ -5,4 +5,4 @@
 ［论文复核.py］
 
 ## 交接
-本地展示版 output/复试简历.html 已用国赛、美赛和书店前端替换论文延伸项目。原可编辑草稿保留。已核对相关脚本，追问见 output/简历项目口试卡.md。Edge 验证 A4 打印 1 页，390px 宽无横向溢出，预览为 output/resume-preview.png。用 git check-ignore -v output/复试简历.html 检查本地隔离。正式提交前核对项目分工和竞赛终稿。未在所查数模脚本中确认独立 LSTM 预测项目。
+本地展示版 output/复试简历.html 已内嵌照片，可切换中英文。论文、国赛和前端各 2–3 条，美赛移至荣誉栏。Edge 验证两版均为 A4 单页，390px 宽无横向溢出，英文每条 20–23 词。预览 output/resume-preview.png 和 output/resume-en.png。用 git check-ignore -v output/复试简历.html 检查隔离。提交前核对个人分工与竞赛终稿，追问见 output/简历项目口试卡.md。
