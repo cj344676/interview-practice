@@ -5,4 +5,4 @@
 ［论文复核.py］
 
 ## 交接
-本地展示版 output/复试简历.html 已内嵌照片，可切换中英文。论文、国赛和前端各 2–3 条，美赛移至荣誉栏。Edge 验证两版均为 A4 单页，390px 宽无横向溢出，英文每条 20–23 词。预览 output/resume-preview.png 和 output/resume-en.png。用 git check-ignore -v output/复试简历.html 检查隔离。提交前核对个人分工与竞赛终稿，追问见 output/简历项目口试卡.md。
+本地 output/科研简历选点.html 有 68 条双语选项（4 条待核对），支持按编号选取并导出。output/科研简历-推荐版.html 与 output/复试简历.html 同步，默认 A1 A2 B1 B2 D1 D2 E1 E2 W1。口试卡见 output/简历项目口试卡.md。Edge 已测编号导入、单条导出、推荐版中英文 A4 各一页、390px 无横向溢出。git check-ignore -v output/科研简历选点.html 确认本地隔离。下一步按用户选点改稿并复测页数。远端仓库列表返回 401，GLCI 尚未匹配。提交前核实实验归属、分工和竞赛终稿。
